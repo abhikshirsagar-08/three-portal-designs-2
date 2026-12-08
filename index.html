@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Portal | Global Spice Trade</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+  <!-- TOP NAVIGATION -->
+  <header class="site-header">
+    <a href="#" class="brand">
+      <span class="brand-icon">✿</span>
+      <span class="brand-text">
+        <strong>Three Portal</strong>
+        <small>Global Spice Trade</small>
+      </span>
+    </a>
+
+    <nav id="sidebarNav" class="main-navigation" aria-label="Main navigation"></nav>
+
+    <div class="header-actions">
+      <select id="portalSelect" onchange="switchPortal(this.value)" aria-label="Switch portal">
+        <option value="buyer">Buyer Portal</option>
+        <option value="supplier">Supplier Portal</option>
+        <option value="admin">Admin Portal</option>
+      </select>
+      <button class="notification-btn" title="Notifications" aria-label="Notifications">♧</button>
+      <div class="user-profile">
+        <div class="top-avatar">AK</div>
+        <div class="user-info">
+          <strong>Account User</strong>
+          <small id="profileRole">Buyer</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="page-top">
+      <div>
+        <div class="breadcrumb">Home / <span id="currentPortal">Buyer</span></div>
+        <h1 id="pageHeading">Buyer Dashboard</h1>
+      </div>
+      <span class="workspace-label">Your global trade workspace</span>
+    </section>
+
+    <div class="content">
+
+      <!-- ================= BUYER PORTAL ================= -->
+      <section class="portal-section active" id="buyer">
+
+        <!-- BUYER DASHBOARD -->
+        <section class="page active" id="buyer-dashboard">
+
+          <!-- HERO (Idukki style) -->
+          <div class="hero">
+            <img class="hero-bg" src="images/spice-banner.jpg" alt="Misty spice hills of Kerala">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-text">
+              <span class="hero-kicker">Purely Kerala, perfectly premium</span>
+              <h2>The Rich Aroma<br><em>of Kerala Spices</em></h2>
+              <div class="leaf-divider"><span>❦</span></div>
+              <p>Sourced from the misty hills of Kerala, our spices bring unmatched purity, aroma and flavour to buyers around the world.</p>
+              <button class="primary-btn" onclick="showPage('buyer','buyer-catalogue')">Explore collection &nbsp;→</button>
+
+              <ul class="hero-badges">
+                <li><span>✿</span>100% natural</li>
+                <li><span>⛰</span>Sourced from the hills</li>
+                <li><span>⚗</span>No added preservatives</li>
+                <li><span>❦</span>Rich aroma &amp; flavour</li>
+              </ul>
+            </div>
+
+            <div class="hero-seal"><span>Purely<br>Kerala</span></div>
+
+            <div class="hero-strip">
+              <div><span>✿</span>Premium<br>quality spices</div>
+              <div><span>⛟</span>Fast &amp; safe<br>delivery</div>
+              <div><span>⛨</span>Secure<br>payments</div>
+              <div><span>♡</span>Customer<br>satisfaction</div>
+            </div>
+          </div>
+
+          <!-- KPI CARDS (ChainSync style) -->
+          <div class="stats-grid">
+            <div class="stat-card"><span>Active enquiries</span><strong>12</strong></div>
+            <div class="stat-card"><span>Quotations received</span><strong>08</strong></div>
+            <div class="stat-card"><span>Active orders</span><strong>05</strong></div>
+            <div class="stat-card"><span>Shipments in transit</span><strong>03</strong></div>
+          </div>
+
+          <!-- ROW 1: orders table + donut + top suppliers -->
+          <div class="dash-row">
+
+            <div class="panel split-panel">
+              <div class="split-left">
+                <h3>Recent enquiries</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Deal ID</th><th>Product</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td>PD-0001</td><td>Green Cardamom</td><td>12/08/2026</td><td><span class="st st-pending">Under review</span></td></tr>
+                      <tr><td>PD-0002</td><td>Black Pepper</td><td>10/08/2026</td><td><span class="st st-ok">Quoted</span></td></tr>
+                      <tr><td>PD-0003</td><td>Turmeric</td><td>08/08/2026</td><td><span class="st st-info">Processing</span></td></tr>
+                      <tr><td>PD-0004</td><td>Ceylon Cinnamon</td><td>07/08/2026</td><td><span class="st st-ok">Approved</span></td></tr>
+                      <tr><td>PD-0005</td><td>Cloves</td><td>05/08/2026</td><td><span class="st st-off">Cancelled</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="center-row">
+                  <button class="outline-btn" onclick="showPage('buyer','buyer-enquiries')">View all</button>
+                </div>
+              </div>
+
+              <div class="split-right">
+                <h3>Spend by spice</h3>
+                <div class="donut-wrap">
+                  <div class="donut"></div>
+                  <ul class="legend">
+                    <li><i style="background:#4F6A1F"></i>Cardamom</li>
+                    <li><i style="background:#7E9B3C"></i>Black pepper</li>
+                    <li><i style="background:#B7CC7C"></i>Cinnamon</li>
+                    <li><i style="background:#D9B97E"></i>Turmeric</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Top suppliers</h3>
+              <ul class="bar-list">
+                <li><div><i></i>Idukki Spice Farms</div><div class="bar"><b style="width:88%"></b></div></li>
+                <li><div><i></i>Munnar Growers Co.</div><div class="bar"><b style="width:76%"></b></div></li>
+                <li><div><i></i>Wayanad Organics</div><div class="bar"><b style="width:84%"></b></div></li>
+                <li><div><i></i>Kochi Export House</div><div class="bar"><b style="width:70%"></b></div></li>
+              </ul>
+              <div class="center-row">
+                <button class="outline-btn" onclick="showPage('buyer','buyer-shipments')">Track shipments</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROW 2: order status + upcoming deliveries -->
+          <div class="dash-row two">
+            <div class="panel">
+              <h3>Order status overview</h3>
+              <div class="status-strip">
+                <div><strong>24</strong> Pending</div>
+                <div><strong>32</strong> Shipped</div>
+                <div><strong>18</strong> Received</div>
+                <div><strong>4</strong> Cancelled</div>
+              </div>
+              <div class="center-row">
+                <button class="outline-btn" onclick="showPage('buyer','buyer-orders')">View all</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Upcoming deliveries</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Delivery date</th><th>Supplier</th><th>Items</th></tr></thead>
+                  <tbody>
+                    <tr><td>15/12/2026</td><td>Idukki Spice Farms</td><td>Green Cardamom</td></tr>
+                    <tr><td>17/12/2026</td><td>Wayanad Organics</td><td>Black Pepper</td></tr>
+                    <tr><td>19/12/2026</td><td>Kochi Export House</td><td>Turmeric</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEATURED SPICES -->
+          <div class="section-heading">
+            <h2>Featured spices</h2>
+            <button class="text-btn" onclick="showPage('buyer','buyer-catalogue')">View collection →</button>
+          </div>
+
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="images/cardamom.jpg" alt="Green cardamom">
+              <div class="product-info">
+                <span>Kerala origin</span>
+                <h3>Green Cardamom</h3>
+                <p>Premium aromatic cardamom from Idukki.</p>
+                <button class="product-btn" onclick="selectProduct('Green Cardamom')">Request quotation</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="images/cinnamon.jpg" alt="Ceylon cinnamon">
+              <div class="product-info">
+                <span>Sri Lanka origin</span>
+                <h3>Ceylon Cinnamon</h3>
+                <p>Delicate flavour and authentic aroma.</p>
+                <button class="product-btn" onclick="selectProduct('Ceylon Cinnamon')">Request quotation</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="images/black-pepper.jpg" alt="Black pepper">
+              <div class="product-info">
+                <span>Kerala origin</span>
+                <h3>Black Pepper</h3>
+                <p>Bold flavour and rich natural aroma.</p>
+                <button class="product-btn" onclick="selectProduct('Black Pepper')">Request quotation</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- BUYER CATALOGUE -->
+        <section class="page" id="buyer-catalogue">
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="images/cardamom.jpg" alt="Green cardamom">
+              <div class="product-info">
+                <span>Kerala origin</span>
+                <h3>Green Cardamom</h3>
+                <p>Premium aromatic cardamom from Idukki.</p>
+                <button class="product-btn" onclick="selectProduct('Green Cardamom')">Request quotation</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="images/cinnamon.jpg" alt="Ceylon cinnamon">
+              <div class="product-info">
+                <span>Sri Lanka origin</span>
+                <h3>Ceylon Cinnamon</h3>
+                <p>Delicate flavour and authentic aroma.</p>
+                <button class="product-btn" onclick="selectProduct('Ceylon Cinnamon')">Request quotation</button>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="images/black-pepper.jpg" alt="Black pepper">
+              <div class="product-info">
+                <span>Kerala origin</span>
+                <h3>Black Pepper</h3>
+                <p>Bold flavour and rich natural aroma.</p>
+                <button class="product-btn" onclick="selectProduct('Black Pepper')">Request quotation</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- NEW ENQUIRY -->
+        <section class="page" id="buyer-enquiry">
+          <div class="panel form-panel">
+            <h2>Create new enquiry</h2>
+            <p>Share your requirements and receive a quotation from our suppliers.</p>
+
+            <form id="enquiryForm">
+              <label>Product
+                <select id="enquiryProduct" name="product">
+                  <option>Green Cardamom</option>
+                  <option>Ceylon Cinnamon</option>
+                  <option>Black Pepper</option>
+                  <option>Turmeric</option>
+                </select>
+              </label>
+              <label>Quantity (kg)
+                <input type="number" min="1" name="quantity" placeholder="Enter quantity" required>
+              </label>
+              <label>Destination country
+                <input type="text" name="country" placeholder="e.g. Italy" required>
+              </label>
+              <label>Additional requirements
+                <textarea name="notes" placeholder="Grade, packaging, delivery terms..."></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Submit enquiry</button>
+            </form>
+
+            <p id="enquiryMessage" class="form-message" role="status"></p>
+          </div>
+        </section>
+
+        <section class="page" id="buyer-enquiries"><div class="panel"><h2>My enquiries</h2><p>Review your submitted trade enquiries here.</p></div></section>
+        <section class="page" id="buyer-quotations"><div class="panel"><h2>Quotations</h2><p>Review supplier quotations and pricing.</p></div></section>
+        <section class="page" id="buyer-orders"><div class="panel"><h2>My orders</h2><p>View and manage confirmed orders.</p></div></section>
+        <section class="page" id="buyer-shipments"><div class="panel"><h2>Shipment tracking</h2><p>Follow your shipments and delivery progress.</p></div></section>
+        <section class="page" id="buyer-documents"><div class="panel"><h2>Trade documents</h2><p>Access certificates, invoices and packing lists.</p></div></section>
+      </section>
+
+      <!-- ================= SUPPLIER PORTAL ================= -->
+      <section class="portal-section" id="supplier">
+
+        <section class="page active" id="supplier-dashboard">
+
+          <div class="hero hero-short">
+            <img class="hero-bg" src="images/spice-plantation.jpg" alt="Spice plantation">
+            <div class="hero-overlay"></div>
+            <div class="hero-text">
+              <span class="hero-kicker">Supplier partner network</span>
+              <h2>Grow your business.<br><em>Reach global buyers.</em></h2>
+              <div class="leaf-divider"><span>❦</span></div>
+              <p>Respond to enquiries, share quotations and grow your international supply network.</p>
+              <button class="primary-btn" onclick="showPage('supplier','supplier-rfqs')">View open RFQs &nbsp;→</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><span>Open RFQs</span><strong>09</strong></div>
+            <div class="stat-card"><span>Submitted quotes</span><strong>14</strong></div>
+            <div class="stat-card"><span>Purchase orders</span><strong>06</strong></div>
+            <div class="stat-card"><span>Pending dispatch</span><strong>02</strong></div>
+          </div>
+
+          <div class="panel">
+            <h3>Supplier activity</h3>
+            <p>Manage quotations, production updates and quality checks from one workspace.</p>
+          </div>
+        </section>
+
+        <section class="page" id="supplier-rfqs"><div class="panel"><h2>Request for quotations</h2><p>View buyer requests and respond with pricing.</p></div></section>
+        <section class="page" id="supplier-quotes"><div class="panel"><h2>My quotations</h2><p>Manage submitted supplier quotations.</p></div></section>
+        <section class="page" id="supplier-orders"><div class="panel"><h2>Purchase orders</h2><p>Review confirmed purchase orders.</p></div></section>
+        <section class="page" id="supplier-production"><div class="panel"><h2>Production updates</h2><p>Update production and packing progress.</p></div></section>
+        <section class="page" id="supplier-quality"><div class="panel"><h2>Batch &amp; quality</h2><p>Manage batch details and quality certificates.</p></div></section>
+        <section class="page" id="supplier-dispatch"><div class="panel"><h2>Dispatch</h2><p>Manage dispatch and shipping information.</p></div></section>
+      </section>
+
+      <!-- ================= ADMIN PORTAL ================= -->
+      <section class="portal-section" id="admin">
+
+        <section class="page active" id="admin-dashboard">
+
+          <div class="hero hero-short">
+            <img class="hero-bg" src="images/kochi-port.jpg" alt="Kochi port">
+            <div class="hero-overlay"></div>
+            <div class="hero-text">
+              <span class="hero-kicker">Administration &amp; control</span>
+              <h2>One platform.<br><em>Complete trade visibility.</em></h2>
+              <div class="leaf-divider"><span>❦</span></div>
+              <p>Monitor buyers, suppliers, orders, quality and international shipments.</p>
+              <button class="primary-btn" onclick="showPage('admin','admin-deals')">Manage trade deals &nbsp;→</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><span>Total deals</span><strong>48</strong></div>
+            <div class="stat-card"><span>Buyer enquiries</span><strong>21</strong></div>
+            <div class="stat-card"><span>Active suppliers</span><strong>32</strong></div>
+            <div class="stat-card"><span>Shipments in progress</span><strong>11</strong></div>
+          </div>
+
+          <div class="panel">
+            <h3>Trade operations</h3>
+            <p>Monitor deals, supplier activity, quality checks, finance and approvals.</p>
+          </div>
+        </section>
+
+        <section class="page" id="admin-deals"><div class="panel"><h2>Deal management</h2><p>Review and manage buyer-supplier deals.</p></div></section>
+        <section class="page" id="admin-suppliers"><div class="panel"><h2>Supplier comparison</h2><p>Compare supplier pricing, capacity and quality.</p></div></section>
+        <section class="page" id="admin-quality"><div class="panel"><h2>Quality workbench</h2><p>Review inspections, batch reports and certificates.</p></div></section>
+        <section class="page" id="admin-shipments"><div class="panel"><h2>Shipment management</h2><p>Monitor dispatches and shipment tracking.</p></div></section>
+        <section class="page" id="admin-finance"><div class="panel"><h2>Finance &amp; payments</h2><p>Manage invoices and payment status.</p></div></section>
+        <section class="page" id="admin-reports"><div class="panel"><h2>Management reports</h2><p>Review trade performance and business reports.</p></div></section>
+      </section>
+
+      <footer>
+        <span>✿ Three Portal</span>
+        <p>Connecting Kerala spices to the world.</p>
+        <small>© 2026 Three Portal. All rights reserved.</small>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
